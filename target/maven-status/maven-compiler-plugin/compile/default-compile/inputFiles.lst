@@ -1,0 +1,12 @@
+/home/janemona/Downloads/EntregaF2-Banco-dados/src/Main.java
+/home/janemona/Downloads/EntregaF2-Banco-dados/src/conexao/Conexao.java
+/home/janemona/Downloads/EntregaF2-Banco-dados/src/dao/EmprestimoDAO.java
+/home/janemona/Downloads/EntregaF2-Banco-dados/src/dao/LivroDAO.java
+/home/janemona/Downloads/EntregaF2-Banco-dados/src/dao/RelatorioDAO.java
+/home/janemona/Downloads/EntregaF2-Banco-dados/src/dao/UsuarioDAO.java
+/home/janemona/Downloads/EntregaF2-Banco-dados/src/model/Aluno.java
+/home/janemona/Downloads/EntregaF2-Banco-dados/src/model/Emprestimo.java
+/home/janemona/Downloads/EntregaF2-Banco-dados/src/model/Funcionario.java
+/home/janemona/Downloads/EntregaF2-Banco-dados/src/model/Livro.java
+/home/janemona/Downloads/EntregaF2-Banco-dados/src/model/Multa.java
+/home/janemona/Downloads/EntregaF2-Banco-dados/src/model/Usuario.java
