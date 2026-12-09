@@ -228,9 +228,16 @@ public class Main {
                             JOptionPane.showMessageDialog(null, "Livro excluído. Registro salvo no log de auditoria.");
                         }
                     } catch (SQLException e) {
-                        JOptionPane.showMessageDialog(null,
-                                "ERRO: Acesso Negado!\nSeu perfil de usuário não tem permissão para excluir registros do sistema.",
-                                "Acesso Negado", JOptionPane.ERROR_MESSAGE);
+                        int c = e.getErrorCode();
+                        if (c == 1142 || c == 1143 || c == 1370 || c == 1044) {
+                            JOptionPane.showMessageDialog(null,
+                                    "ERRO: Acesso Negado!\nSeu perfil de usuário não tem permissão para excluir registros do sistema.",
+                                    "Acesso Negado", JOptionPane.ERROR_MESSAGE);
+                        } else {
+                            JOptionPane.showMessageDialog(null,
+                                    "Erro ao excluir (código " + c + "):\n" + e.getMessage(),
+                                    "Erro", JOptionPane.ERROR_MESSAGE);
+                        }
                     }
                     break;
 
