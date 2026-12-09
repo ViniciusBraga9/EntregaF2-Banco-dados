@@ -29,18 +29,25 @@ public class Main {
             System.exit(0);
         }
 
-        dbUser = JOptionPane.showInputDialog(null,
-                "Usuário do banco de dados:\n(ex: usr_gerente, usr_bibliotecario, usr_estagiario, usr_aluno)",
-                "Login — LibraTech", JOptionPane.PLAIN_MESSAGE);
+        // O perfil define quais usuários do banco aparecem
+        if (perfil == 1) {
+            dbUser = "usr_aluno";
+        } else {
+            String[] funcionarios = {"usr_gerente", "usr_bibliotecario", "usr_estagiario"};
+            dbUser = (String) JOptionPane.showInputDialog(null,
+                    "Selecione seu usuário:",
+                    "Login — Funcionário", JOptionPane.QUESTION_MESSAGE,
+                    null, funcionarios, funcionarios[0]);
 
-        if (dbUser == null || dbUser.trim().isEmpty()) {
-            JOptionPane.showMessageDialog(null, "Login cancelado.", "LibraTech", JOptionPane.INFORMATION_MESSAGE);
-            System.exit(0);
+            if (dbUser == null) {
+                System.exit(0);
+            }
         }
 
         JPasswordField senhaField = new JPasswordField(20);
         int confirmaSenha = JOptionPane.showConfirmDialog(
-                null, senhaField, "Senha do banco:", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+                null, senhaField, "Senha de " + dbUser + ":",
+                JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
 
         if (confirmaSenha != JOptionPane.OK_OPTION) {
             System.exit(0);
@@ -66,7 +73,6 @@ public class Main {
             menuFuncionario();
         }
     }
-
     private static void menuAluno() {
         LivroDAO livroDAO = new LivroDAO(dbUser, dbSenha);
         EmprestimoDAO empDAO = new EmprestimoDAO(dbUser, dbSenha);
